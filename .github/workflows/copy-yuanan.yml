@@ -1,0 +1,23 @@
+name: copy-yuanan-images
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone games and copy yuanan images
+        run: |
+          git clone --depth 1 https://github.com/h2131111/games.git /tmp/games
+          mkdir -p img
+          cp -r /tmp/games/img/city2 /tmp/games/img/city3 /tmp/games/img/city4 /tmp/games/img/city5 /tmp/games/img/city6 /tmp/games/img/city7 /tmp/games/img/city8 /tmp/games/img/city9 /tmp/games/img/city10 img/ 2>/dev/null || true
+          cp -r /tmp/games/img/yunJiao img/ 2>/dev/null || true
+          cp /tmp/games/img/c*-s*.jpg img/ 2>/dev/null || true
+          touch .nojekyll
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Copy yuanan images from games repo" || echo "nothing to commit"
+          git push
